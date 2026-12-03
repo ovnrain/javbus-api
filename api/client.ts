@@ -8,7 +8,7 @@ import ENV from './env.js'
 
 const PROXY_URL = ENV.HTTP_PROXY ?? ENV.HTTPS_PROXY
 
-export let agent: HttpsAgent | undefined = undefined
+export let agent: HttpsProxyAgent<string> | SocksProxyAgent | undefined = undefined
 
 if (PROXY_URL) {
   if (/^https?:\/\//.test(PROXY_URL)) {
@@ -29,7 +29,8 @@ const extendOptions: ExtendOptions = {
 }
 
 if (agent) {
-  extendOptions.agent = { http: agent, https: agent }
+  // 代理类继承的是 http.Agent。Got 把 https 槽位标成 https.Agent。
+  extendOptions.agent = { http: agent, https: agent as unknown as HttpsAgent }
 }
 
 const client = got.extend(extendOptions)

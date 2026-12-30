@@ -1,4 +1,6 @@
-FROM node:krypton-alpine AS base
+ARG NODE_IMAGE=node:24-alpine
+
+FROM ${NODE_IMAGE} AS base
 
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
@@ -26,30 +28,29 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
 
 # -------------------
 
-FROM base AS build
+FROM deps AS build
 
-COPY --from=deps /app/node_modules /app/node_modules
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json ./
+COPY tsconfig.json ./
 COPY api ./api
-COPY public ./public
 
 RUN pnpm run build
 
 # -------------------
 
-FROM node:krypton-alpine AS runtime
+FROM ${NODE_IMAGE} AS runtime
 
 RUN apk add --no-cache tini
 
 ENV NODE_ENV=production
-USER node
 
 WORKDIR /app
 
-COPY --chown=node:node --from=prod-deps /app/node_modules /app/node_modules
-COPY --chown=node:node --from=build /app/dist /app/dist
-COPY --chown=node:node --from=build /app/package.json /app/package.json
-COPY --chown=node:node --from=build /app/public /app/public
+COPY --from=prod-deps /app/node_modules /app/node_modules
+COPY --from=prod-deps /app/package.json /app/package.json
+COPY --from=build /app/dist /app/dist
+COPY public ./public
+
+USER node
 
 EXPOSE 3000
 

@@ -1,1 +1,2 @@
+export TSRS_FAST=1
 npx lint-staged

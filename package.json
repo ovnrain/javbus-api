@@ -36,12 +36,12 @@
     "express-validator": "^7.3.2",
     "got": "^16.3.2",
     "http-errors": "^2.0.1",
-    "https-proxy-agent": "^9.1.0",
+    "https-proxy-agent": "^9.1.1",
     "memorystore": "^1.6.9",
-    "node-html-parser": "^9.0.22",
+    "node-html-parser": "^9.0.25",
     "probe-image-size": "^7.5.0",
     "qs": "^6.17.2",
-    "socks-proxy-agent": "^10.1.0",
+    "socks-proxy-agent": "^10.1.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -53,9 +53,9 @@
     "@types/probe-image-size": "^7.2.5",
     "@types/qs": "^6.15.1",
     "husky": "^9.1.7",
-    "lint-staged": "^17.7.0",
-    "oxfmt": "^0.83.0",
-    "oxlint": "^1.98.0",
+    "lint-staged": "^17.7.1",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
     "oxlint-tsgolint": "^7.1.2000",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
@@ -68,5 +68,5 @@
       "oxlint --deny-warnings --no-error-on-unmatched-pattern"
     ]
   },
-  "packageManager": "pnpm@12.30.1"
+  "packageManager": "pnpm@12.31.0"
 }
